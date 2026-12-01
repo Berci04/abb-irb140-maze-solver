@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+bin/
+obj/
+.vs/
+vision/robot_path.json
+vision/utolso_megoldas.jpg
+vision/*.pdf
