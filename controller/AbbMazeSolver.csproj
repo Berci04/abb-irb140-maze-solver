@@ -6,20 +6,28 @@
     <AssemblyName>AbbMazeSolver</AssemblyName>
     <RootNamespace>AbbMazeSolver</RootNamespace>
     <LangVersion>latest</LangVersion>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
 
   <PropertyGroup>
-    <AbbPcSdkDll Condition="Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2025\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2025\ABB.Robotics.Controllers.PC.dll</AbbPcSdkDll>
-    <AbbPcSdkDll Condition="'$(AbbPcSdkDll)' == '' And Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2024\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2024\ABB.Robotics.Controllers.PC.dll</AbbPcSdkDll>
-    <AbbPcSdkDll Condition="'$(AbbPcSdkDll)' == '' And Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2023\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2023\ABB.Robotics.Controllers.PC.dll</AbbPcSdkDll>
-    <AbbPcSdkDll Condition="'$(AbbPcSdkDll)' == '' And Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2022\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2022\ABB.Robotics.Controllers.PC.dll</AbbPcSdkDll>
-    <AbbPcSdkDll Condition="'$(AbbPcSdkDll)' == '' And Exists('C:\Program Files (x86)\ABB\RobotStudio 2025\Bin\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\RobotStudio 2025\Bin\ABB.Robotics.Controllers.PC.dll</AbbPcSdkDll>
+    <AbbPcSdkDir Condition="Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2025\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2025</AbbPcSdkDir>
+    <AbbPcSdkDir Condition="'$(AbbPcSdkDir)' == '' And Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2024\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2024</AbbPcSdkDir>
+    <AbbPcSdkDir Condition="'$(AbbPcSdkDir)' == '' And Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2023\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2023</AbbPcSdkDir>
+    <AbbPcSdkDir Condition="'$(AbbPcSdkDir)' == '' And Exists('C:\Program Files (x86)\ABB\SDK\PCSDK 2022\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\SDK\PCSDK 2022</AbbPcSdkDir>
+    <AbbPcSdkDir Condition="'$(AbbPcSdkDir)' == '' And Exists('C:\Program Files (x86)\ABB\RobotStudio 2025\Bin\ABB.Robotics.Controllers.PC.dll')">C:\Program Files (x86)\ABB\RobotStudio 2025\Bin</AbbPcSdkDir>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Text.Json" Version="10.0.0" />
-    <Reference Include="ABB.Robotics.Controllers.PC" Condition="'$(AbbPcSdkDll)' != ''">
-      <HintPath>$(AbbPcSdkDll)</HintPath>
+    <Reference Include="ABB.Robotics.Controllers.PC" Condition="'$(AbbPcSdkDir)' != ''">
+      <HintPath>$(AbbPcSdkDir)\ABB.Robotics.Controllers.PC.dll</HintPath>
+    </Reference>
+    <Reference Include="RobotStudio.Services.RobApi" Condition="'$(AbbPcSdkDir)' != '' And Exists('$(AbbPcSdkDir)\RobotStudio.Services.RobApi.dll')">
+      <HintPath>$(AbbPcSdkDir)\RobotStudio.Services.RobApi.dll</HintPath>
+    </Reference>
+    <Reference Include="RobotStudio.Services.RobApi.Desktop" Condition="'$(AbbPcSdkDir)' != '' And Exists('$(AbbPcSdkDir)\RobotStudio.Services.RobApi.Desktop.dll')">
+      <HintPath>$(AbbPcSdkDir)\RobotStudio.Services.RobApi.Desktop.dll</HintPath>
     </Reference>
   </ItemGroup>
 
