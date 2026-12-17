@@ -43,7 +43,7 @@ MODULE Module1
             last_x := entry_exit_offs;
             last_y := 0;
 
-            ! 3. A feltöltött töréspontok folyamatos, megakadásmentes bejárása
+            ! 3. A feltöltött töréspontok folyamatos bejárása
             IF path_count > 0 THEN
                 FOR i FROM 1 TO path_count DO
                     MoveL Offs(pStart, path_x{i}, path_y{i}, pen_down_z), v50, z5, Filctoll_megfogo\WObj:=wobj0;
