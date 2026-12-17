@@ -8,7 +8,7 @@ from collections import deque
 # --- KONFIGURÁCIÓ ---
 USE_STATIC_IMAGE = False
 STATIC_IMAGE_NAME = "kamera_felvetel.jpg"
-SHOW_DEBUG_WINDOWS = True
+SHOW_DEBUG_WINDOWS = False
 
 CAMERA_INDEX = 1
 CAMERA_WIDTH, CAMERA_HEIGHT = 1280, 720
