@@ -80,8 +80,8 @@ def generate_maze_template(filename="11x11_labirintus_18mm.pdf"):
             c.circle(x, y, dot_radius, fill=1, stroke=0)
 
     # 6. Pályaazonosító kiírása és PDF mentése
-    c.setFont("Helvetica", 10)
-    c.drawString(cm, cm, "3")
+    #c.setFont("Helvetica", 10)
+    #c.drawString(cm, cm, "3")
 
     c.save()
     print(f"Sikeresen legenerálva: {filename}")
