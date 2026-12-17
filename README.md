@@ -1,6 +1,6 @@
 # Gépi látáson alapuló dinamikus útvesztő-megoldó rendszer ABB IRB 140-es ipari robotkarral
 
-**Szegedi Tudományegyetem, TTIK - Műszaki Informatika Tanszék (BSc szakdolgozat, 2026)**  
+**Szegedi Tudományegyetem, TTIK - Informatikai Intézet, Műszaki Informatika Tanszék (BSc szakdolgozat, 2026)**  
 Készítette: Palkó Bertalan - Témavezető: Dr. Schäffer László
 
 Ez a repozitórium a szakdolgozatom mellékleteként szolgál: tartalmazza a projekt teljes forráskódját, a 3D nyomtatott alkatrészek CAD-terveit, a RobotStudio szimulációs környezetet, a futtatási követelményeket, valamint a dokumentáció ábráit és videófelvételeit. A rendszer felépítésének, algoritmusainak és tesztelési eredményeinek részletes leírása a szakdolgozatban található.
